@@ -4,13 +4,13 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using ChessBackend.Modules.Auth;
-using ChessBackend.Modules.Auth.Controllers;
+using ChessBackend.Modules.Auth.Presentation.Controllers;
 using ChessBackend.Modules.Matches;
-using ChessBackend.Modules.Matches.Controllers;
+using ChessBackend.Modules.Matches.Presentation.Controllers;
 using ChessBackend.Modules.Multiplayer;
 using ChessBackend.Modules.Puzzles;
-using ChessBackend.Modules.Puzzles.Controllers;
-using ChessBackend.Modules.Puzzles.Data;
+using ChessBackend.Modules.Puzzles.Infrastructure.Persistence;
+using ChessBackend.Modules.Puzzles.Presentation.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 

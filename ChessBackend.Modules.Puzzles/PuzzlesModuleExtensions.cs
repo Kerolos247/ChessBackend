@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ChessBackend.Modules.Puzzles.Data;
-using ChessBackend.Modules.Puzzles.Services;
-using ChessBackend.Shared.Contracts.Puzzles;
+using ChessBackend.Modules.Puzzles.Application.Interfaces;
+using ChessBackend.Modules.Puzzles.Application.Services;
+using ChessBackend.Modules.Puzzles.Domain.Interfaces;
+using ChessBackend.Modules.Puzzles.Infrastructure.Persistence;
+using ChessBackend.Modules.Puzzles.Infrastructure.Repositories;
 
 namespace ChessBackend.Modules.Puzzles;
 
@@ -14,9 +16,8 @@ public static class PuzzlesModuleExtensions
         services.AddDbContext<PuzzlesDbContext>(options =>
             options.UseNpgsql(configuration.GetConnectionString("DefaultConnection")));
 
-        services.AddScoped<PuzzleService>();
-        services.AddScoped<IPuzzleService>(sp => sp.GetRequiredService<PuzzleService>());
-        services.AddScoped<IPuzzleModuleContract>(sp => sp.GetRequiredService<PuzzleService>());
+        services.AddScoped<IPuzzleRepository, PuzzleRepository>();
+        services.AddScoped<IPuzzleService, PuzzleService>();
         services.AddScoped<PuzzleSeeder>();
 
         return services;

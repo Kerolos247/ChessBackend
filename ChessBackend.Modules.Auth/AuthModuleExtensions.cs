@@ -3,10 +3,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using ChessBackend.Modules.Auth.Data;
-using ChessBackend.Modules.Auth.Entities;
-using ChessBackend.Modules.Auth.Services;
-using ChessBackend.Shared.Contracts.Auth;
+using ChessBackend.Modules.Auth.Application.Interfaces;
+using ChessBackend.Modules.Auth.Application.Services;
+using ChessBackend.Modules.Auth.Domain.Entities;
+using ChessBackend.Modules.Auth.Domain.Interfaces;
+using ChessBackend.Modules.Auth.Infrastructure.Persistence;
+using ChessBackend.Modules.Auth.Infrastructure.Repositories;
 
 namespace ChessBackend.Modules.Auth;
 
@@ -33,9 +35,8 @@ public static class AuthModuleExtensions
         .AddEntityFrameworkStores<AuthDbContext>()
         .AddDefaultTokenProviders();
 
-        services.AddScoped<AuthService>();
-        services.AddScoped<IAuthService>(sp => sp.GetRequiredService<AuthService>());
-        services.AddScoped<IAuthModuleContract>(sp => sp.GetRequiredService<AuthService>());
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IAuthService, AuthService>();
 
         return services;
     }

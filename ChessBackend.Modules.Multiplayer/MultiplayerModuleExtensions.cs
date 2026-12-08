@@ -1,9 +1,11 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
-using ChessBackend.Modules.Multiplayer.Hubs;
-using ChessBackend.Modules.Multiplayer.Services;
-using ChessBackend.Shared.Contracts.Multiplayer;
+using ChessBackend.Modules.Multiplayer.Application.Interfaces;
+using ChessBackend.Modules.Multiplayer.Application.Services;
+using ChessBackend.Modules.Multiplayer.Domain.Interfaces;
+using ChessBackend.Modules.Multiplayer.Infrastructure.Repositories;
+using ChessBackend.Modules.Multiplayer.Presentation.Hubs;
 
 namespace ChessBackend.Modules.Multiplayer;
 
@@ -12,9 +14,11 @@ public static class MultiplayerModuleExtensions
     public static IServiceCollection AddMultiplayerModule(this IServiceCollection services)
     {
         services.AddSignalR();
-        services.AddSingleton<RoomManager>();
+        services.AddSingleton<IRoomRepository, InMemoryRoomRepository>();
+        services.AddSingleton(typeof(IConnectionRepository<>), typeof(ConnectionMapping<>));
         services.AddSingleton(typeof(ConnectionMapping<>));
         services.AddSingleton<IUserConnectionTracker, UserConnectionTracker>();
+        services.AddSingleton<IMultiplayerService, MultiplayerService>();
 
         return services;
     }
